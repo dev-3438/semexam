@@ -1,0 +1,25 @@
+{
+  "name": "semester-ai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/client",
+    "apps/server"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev --workspace=@semester-ai/server\" \"npm:dev --workspace=@semester-ai/client\"",
+    "build": "npm run build --workspace=@semester-ai/server && npm run build --workspace=@semester-ai/client",
+    "typecheck": "npm run typecheck --workspace=@semester-ai/server && npm run typecheck --workspace=@semester-ai/client",
+    "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json",
+    "test": "npm run test --workspace=@semester-ai/server",
+    "test:e2e": "playwright test --config=playwright.config.ts",
+    "seed:admin": "npm run seed:admin --workspace=@semester-ai/server"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^9.1.2"
+  }
+}
