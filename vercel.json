@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://semexam-7o9c.onrender.com/api/:path*"
+    }
+  ]
+}
